@@ -1,0 +1,73 @@
+# Apache .htaccess for Deal Tracker Admin Directory
+# Place this file in the deal-tracker directory to add extra security
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect config.ini from direct access
+<Files "config.ini">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Protect database credentials
+<Files "db.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Protect log files
+<Files "*.log">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Force HTTPS (uncomment if you have SSL configured)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Optional: Restrict access by IP address (uncomment and modify as needed)
+# Order Deny,Allow
+# Deny from all
+# Allow from 192.168.1.100
+# Allow from 10.0.0.
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# PHP settings for security
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_log /var/log/php-errors.log
+    php_flag expose_php Off
+</IfModule>
+
+# Session security
+<IfModule mod_php.c>
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 1
+    php_value session.use_strict_mode 1
+</IfModule>
+
+# Cache control for dynamic pages
+<FilesMatch "\.(php)$">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires 0
+    </IfModule>
+</FilesMatch>
+
+# Static assets caching (for Chart.js CDN fallback if you host locally)
+<FilesMatch "\.(js|css|png|jpg|jpeg|gif|ico|svg)$">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "max-age=604800, public"
+    </IfModule>
+</FilesMatch>
