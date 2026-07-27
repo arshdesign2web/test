@@ -1,0 +1,33 @@
+# Deal Scraper and Price Tracking System - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# HTTP client with TLS fingerprint impersonation (critical for anti-blocking)
+curl_cffi>=0.6.0
+
+# HTML parsing
+beautifulsoup4>=4.12.0
+lxml>=5.1.0
+
+# MySQL database connector
+mysql-connector-python>=8.3.0
+
+# Configuration file parsing (built-in configparser works, but this adds extras)
+# python-dotenv>=1.0.0  # Optional, if you prefer .env files
+
+# For handling signals and process management (built-in signal module is sufficient)
+
+# JSON parsing (built-in json module is sufficient)
+
+# Logging (built-in logging module is sufficient)
+
+# Time/date handling (built-in datetime module is sufficient)
+
+# Random number generation (built-in random module is sufficient)
+
+# URL parsing (built-in urllib.parse module is sufficient)
+
+# Regular expressions (built-in re module is sufficient)
+
+# Path handling (built-in pathlib module is sufficient)
+
+# Note: All other dependencies are from Python standard library

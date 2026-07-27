@@ -1,0 +1,58 @@
+; Deal Scraper and Price Tracking System Configuration
+; Copy this file to config.ini and fill in your values
+
+[database]
+; MySQL/MariaDB connection settings
+host = localhost
+user = dealtracker
+password = your_secure_password_here
+dbname = deal_tracker
+port = 3306
+
+[target]
+; Base URL of the e-commerce site (e.g., https://www.amazon.ca)
+base_url = https://www.amazon.ca
+; Full URL to the Electronics deals page
+deals_electronics_url = https://www.amazon.ca/gp/goldbox?deals-widget=%257B%2522version%2522%253A1%252C%2522viewIndex%2522%253A0%252C%2522presetId%2522%253A%2522deals-collection-electronics-computers%2522%257D
+
+[keepa]
+; Keepa API key (free tier: 1000 requests/month) - leave blank if not using
+api_key = 
+
+[email]
+; Recipient email address for deal notifications
+recipient = your_email@example.com
+; From address (must be valid on your server)
+from_address = deals@yourdomain.com
+
+[scraper]
+; Maximum pages to scrape per run
+max_pages = 100
+; Minimum discount percentage to store in database (10 = 10%)
+min_discount_db = 10
+; Minimum discount percentage to send email alert (25 = 25%)
+min_discount_email = 25
+; Delay range in seconds between requests (min,max) - random jitter applied
+delay_range = 5,15
+; Path to user agents file (relative to script directory)
+user_agents_file = user_agents.txt
+; Comma-separated URLs for free proxy lists
+proxy_sources = https://api.proxyscrape.com/v2/?request=get&protocol=http&timeout=10000&country=all&ssl=all&anonymity=all&simplified=true,https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt,https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/http.txt
+; Consecutive failures before circuit breaker triggers
+circuit_breaker_threshold = 5
+; Circuit breaker pause duration in minutes
+circuit_breaker_pause = 30
+; Request timeout in seconds
+request_timeout = 30
+; Max retries per page
+max_retries = 2
+
+[paths]
+; Log file path (relative to script directory or absolute)
+log_file = scraper.log
+; PID file for tracking running instance
+pid_file = scraper.pid
+
+[security]
+; Admin password for dashboard access (will be hashed on first use)
+admin_password = change_this_secure_password
